@@ -21,7 +21,17 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
+    public function resumes()
+{
+    return $this->hasMany(Resume::class);
+}
+public function examResult()
+{
+    return $this->hasOne(ExamResult::class);
+}
+
 
     /**
      * The attributes that should be hidden for serialization.
@@ -32,6 +42,10 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
 
     /**
      * Get the attributes that should be cast.
